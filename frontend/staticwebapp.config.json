@@ -1,0 +1,34 @@
+{
+  "routes": [
+    {
+      "route": "/api/medicines*",
+      "methods": [
+        "POST",
+        "PUT",
+        "DELETE"
+      ],
+      "allowedRoles": [
+        "pharmacist"
+      ]
+    },
+    {
+      "route": "/.auth/login/twitter",
+      "statusCode": 404
+    },
+    {
+      "route": "/sw.js",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
+    }
+  ],
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "same-origin",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'"
+  },
+  "platform": {
+    "apiRuntime": "node:20"
+  }
+}

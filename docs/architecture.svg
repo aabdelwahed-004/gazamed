@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b4a42"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a869a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#1d2520">GazaMed — Cloud Architecture (Microsoft Azure)</text>
+  <text x="600" y="62" text-anchor="middle" font-size="14" fill="#5d6a62">Serverless, free-tier, all traffic over HTTPS</text>
+
+  <!-- Users -->
+  <g>
+    <rect x="30" y="140" width="190" height="110" rx="12" fill="#eef3ff" stroke="#6c8bd6" stroke-width="1.5"/>
+    <text x="125" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#1d2520">Patient / family</text>
+    <text x="125" y="196" text-anchor="middle" font-size="13" fill="#3b4a42">Phone browser</text>
+    <text x="125" y="216" text-anchor="middle" font-size="13" fill="#3b4a42">Search medicine,</text>
+    <text x="125" y="234" text-anchor="middle" font-size="13" fill="#3b4a42">no sign-in needed</text>
+
+    <rect x="30" y="330" width="190" height="110" rx="12" fill="#eef3ff" stroke="#6c8bd6" stroke-width="1.5"/>
+    <text x="125" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1d2520">Pharmacist</text>
+    <text x="125" y="386" text-anchor="middle" font-size="13" fill="#3b4a42">Phone / PC browser</text>
+    <text x="125" y="406" text-anchor="middle" font-size="13" fill="#3b4a42">Signs in, updates</text>
+    <text x="125" y="424" text-anchor="middle" font-size="13" fill="#3b4a42">stock with one click</text>
+  </g>
+
+  <!-- Azure boundary -->
+  <rect x="290" y="90" width="880" height="470" rx="16" fill="#f5f9ff" stroke="#0078d4" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="310" y="118" font-size="15" font-weight="700" fill="#0078d4">Microsoft Azure — resource group rg-gazamed</text>
+
+  <!-- Static Web Apps -->
+  <rect x="320" y="140" width="300" height="300" rx="12" fill="#ffffff" stroke="#0b6e4f" stroke-width="2"/>
+  <rect x="320" y="140" width="300" height="38" rx="12" fill="#0b6e4f"/>
+  <rect x="320" y="160" width="300" height="18" fill="#0b6e4f"/>
+  <text x="470" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Azure Static Web Apps (Free)</text>
+  <text x="340" y="206" font-size="14" font-weight="700" fill="#1d2520">Global edge + HTTPS (free TLS)</text>
+  <text x="340" y="226" font-size="13" fill="#3b4a42">Static frontend: HTML/CSS/JS ≈ 20 KB</text>
+  <text x="340" y="244" font-size="13" fill="#3b4a42">Service worker: opens offline</text>
+  <line x1="340" y1="260" x2="600" y2="260" stroke="#dfe4e0"/>
+  <text x="340" y="284" font-size="14" font-weight="700" fill="#1d2520">Built-in authentication</text>
+  <text x="340" y="304" font-size="13" fill="#3b4a42">Sign-in with GitHub (OAuth)</text>
+  <text x="340" y="322" font-size="13" fill="#3b4a42">Role "pharmacist" by invitation</text>
+  <line x1="340" y1="338" x2="600" y2="338" stroke="#dfe4e0"/>
+  <text x="340" y="362" font-size="14" font-weight="700" fill="#1d2520">Route rules (staticwebapp.config.json)</text>
+  <text x="340" y="382" font-size="13" fill="#3b4a42">POST / PUT / DELETE /api/medicines*</text>
+  <text x="340" y="400" font-size="13" fill="#3b4a42">→ allowed only for role pharmacist</text>
+  <text x="340" y="420" font-size="13" fill="#3b4a42">Security headers (CSP, nosniff)</text>
+
+  <!-- Functions -->
+  <rect x="680" y="140" width="210" height="300" rx="12" fill="#ffffff" stroke="#c27c0e" stroke-width="2"/>
+  <rect x="680" y="140" width="210" height="38" rx="12" fill="#c27c0e"/>
+  <rect x="680" y="160" width="210" height="18" fill="#c27c0e"/>
+  <text x="785" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Azure Functions</text>
+  <text x="700" y="204" font-size="13" fill="#3b4a42">Managed, serverless</text>
+  <text x="700" y="222" font-size="13" fill="#3b4a42">Node.js 20 · auto-scaling</text>
+  <line x1="700" y1="236" x2="870" y2="236" stroke="#dfe4e0"/>
+  <text x="700" y="258" font-size="13" font-weight="700" fill="#1d2520">REST API</text>
+  <text x="700" y="280" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">GET    /api/medicines</text>
+  <text x="700" y="300" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">GET    /api/medicines/{id}</text>
+  <text x="700" y="320" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">POST   /api/medicines</text>
+  <text x="700" y="340" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">PUT    /api/medicines/{id}</text>
+  <text x="700" y="360" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">DELETE /api/medicines/{id}</text>
+  <text x="700" y="380" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">GET    /api/neighborhoods</text>
+  <text x="700" y="410" font-size="12" fill="#5d6a62">Re-checks role + validates</text>
+  <text x="700" y="426" font-size="12" fill="#5d6a62">input (defense in depth)</text>
+
+  <!-- Cosmos -->
+  <rect x="940" y="140" width="210" height="300" rx="12" fill="#ffffff" stroke="#6b3fa0" stroke-width="2"/>
+  <rect x="940" y="140" width="210" height="38" rx="12" fill="#6b3fa0"/>
+  <rect x="940" y="160" width="210" height="18" fill="#6b3fa0"/>
+  <text x="1045" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Azure Cosmos DB</text>
+  <text x="960" y="204" font-size="13" fill="#3b4a42">NoSQL API · free tier</text>
+  <text x="960" y="222" font-size="13" fill="#3b4a42">(1000 RU/s, 25 GB free)</text>
+  <line x1="960" y1="236" x2="1130" y2="236" stroke="#dfe4e0"/>
+  <text x="960" y="258" font-size="13" font-weight="700" fill="#1d2520">db: gazamed</text>
+  <text x="960" y="278" font-size="13" fill="#3b4a42">container: medicines</text>
+  <text x="960" y="296" font-size="13" fill="#3b4a42">partition key: /pharmacyId</text>
+  <text x="960" y="314" font-size="13" fill="#3b4a42">71 sample records</text>
+  <line x1="960" y1="330" x2="1130" y2="330" stroke="#dfe4e0"/>
+  <text x="960" y="352" font-size="13" font-weight="700" fill="#1d2520">Automatic backup</text>
+  <text x="960" y="372" font-size="13" fill="#3b4a42">Continuous, 7-day</text>
+  <text x="960" y="390" font-size="13" fill="#3b4a42">point-in-time restore</text>
+  <text x="960" y="414" font-size="13" fill="#3b4a42">Encrypted at rest · TLS 1.2</text>
+
+  <!-- Arrows users -> SWA -->
+  <line x1="220" y1="195" x2="316" y2="230" stroke="#3b4a42" stroke-width="2" marker-end="url(#a)"/>
+  <text x="232" y="190" font-size="12" fill="#3b4a42">HTTPS</text>
+  <line x1="220" y1="385" x2="316" y2="350" stroke="#3b4a42" stroke-width="2" marker-end="url(#a)"/>
+  <text x="232" y="402" font-size="12" fill="#3b4a42">HTTPS</text>
+
+  <!-- SWA -> Functions -->
+  <line x1="620" y1="290" x2="676" y2="290" stroke="#3b4a42" stroke-width="2" marker-end="url(#a)"/>
+  <text x="648" y="280" text-anchor="middle" font-size="12" fill="#3b4a42">/api/*</text>
+  <!-- Functions -> Cosmos -->
+  <line x1="890" y1="290" x2="936" y2="290" stroke="#3b4a42" stroke-width="2" marker-end="url(#a)"/>
+  <text x="913" y="280" text-anchor="middle" font-size="12" fill="#3b4a42">SDK</text>
+
+  <!-- Monitoring row inside Azure -->
+  <rect x="370" y="470" width="350" height="70" rx="12" fill="#fff8e6" stroke="#c9a227" stroke-width="1.5"/>
+  <text x="545" y="498" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2520">Azure Cost Management + Monitor</text>
+  <text x="545" y="520" text-anchor="middle" font-size="13" fill="#3b4a42">Budget alert (email) · usage metrics</text>
+
+  <rect x="750" y="470" width="400" height="70" rx="12" fill="#f3f4f6" stroke="#9aa3ad" stroke-width="1.5"/>
+  <text x="950" y="498" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2520">App settings (secrets)</text>
+  <text x="950" y="520" text-anchor="middle" font-size="13" fill="#3b4a42">COSMOS_CONNECTION_STRING kept out of code</text>
+  <line x1="890" y1="470" x2="840" y2="444" stroke="#7a869a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+
+  <!-- GitHub -->
+  <rect x="320" y="610" width="400" height="110" rx="12" fill="#f6f8fa" stroke="#24292f" stroke-width="1.5"/>
+  <text x="520" y="640" text-anchor="middle" font-size="16" font-weight="700" fill="#1d2520">GitHub</text>
+  <text x="520" y="664" text-anchor="middle" font-size="13" fill="#3b4a42">Source code + README</text>
+  <text x="520" y="684" text-anchor="middle" font-size="13" fill="#3b4a42">GitHub Actions: run tests → deploy on push</text>
+  <text x="520" y="704" text-anchor="middle" font-size="13" fill="#3b4a42">GitHub accounts = pharmacist sign-in</text>
+  <line x1="342" y1="610" x2="342" y2="444" stroke="#7a869a" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+  <text x="350" y="590" font-size="12" fill="#5d6a62">CI/CD deploy</text>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#3b4a42">
+    <line x1="770" y1="640" x2="810" y2="640" stroke="#3b4a42" stroke-width="2" marker-end="url(#a)"/>
+    <text x="820" y="644">Runtime request (HTTPS)</text>
+    <line x1="770" y1="670" x2="810" y2="670" stroke="#7a869a" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+    <text x="820" y="674">Deployment / configuration</text>
+    <text x="770" y="704">Consumer: patients &amp; pharmacists · Owner: project team</text>
+    <text x="770" y="722">Provider: Microsoft Azure · Model: PaaS + Serverless, public cloud</text>
+  </g>
+</svg>

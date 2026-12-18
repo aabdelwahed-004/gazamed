@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "",
+    "USE_MEMORY_DB": "true",
+    "COSMOS_CONNECTION_STRING": "AccountEndpoint=https://<your-account>.documents.azure.com:443/;AccountKey=<key>;",
+    "COSMOS_DATABASE": "gazamed",
+    "COSMOS_CONTAINER": "medicines"
+  }
+}

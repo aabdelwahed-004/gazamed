@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b6e4f">
+<title>GazaMed — لوحة الصيدلي</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>لوحة الصيدلي</h1>
+  <p id="who">…</p>
+</header>
+<main>
+  <div id="notice" class="notice" hidden></div>
+
+  <section id="noRole" class="card" hidden>
+    <h3>حسابك غير مفعّل كصيدلي</h3>
+    <p class="muted">سجلت الدخول بنجاح، لكن لا تملك صلاحية التعديل. اطلب من مسؤول النظام دعوة بدور <b dir="ltr">pharmacist</b>.</p>
+    <a href="/.auth/logout?post_logout_redirect_uri=/">تسجيل الخروج</a>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="search">
+      <label for="pharmacy">صيدليتي</label>
+      <select id="pharmacy"></select>
+    </div>
+
+    <h2>الأدوية في صيدليتي</h2>
+    <p class="muted">اضغط على الحالة لتحديثها مباشرة.</p>
+    <div id="list"></div>
+
+    <h2>إضافة دواء</h2>
+    <form id="addForm" class="search">
+      <input name="medicineNameAr" placeholder="اسم الدواء بالعربي (مثال: ميتفورمين)" maxlength="80">
+      <input name="medicineName" placeholder="Medicine name (e.g. Metformin) *" required maxlength="80" dir="ltr">
+      <div class="row">
+        <input name="strength" placeholder="التركيز (850 mg)" maxlength="40" dir="ltr">
+        <select name="category">
+          <option value="diabetes">سكري</option>
+          <option value="hypertension">ضغط</option>
+          <option value="cardiac">قلب</option>
+          <option value="respiratory">تنفسي</option>
+          <option value="thyroid">غدة درقية</option>
+          <option value="kidney">كلى</option>
+          <option value="other">أخرى</option>
+        </select>
+      </div>
+      <select name="status">
+        <option value="available">متوفر</option>
+        <option value="limited">كمية محدودة</option>
+        <option value="out">غير متوفر</option>
+      </select>
+      <input name="note" placeholder="ملاحظة اختيارية (مثال: يتوفر بديل)" maxlength="140">
+      <button type="submit">إضافة</button>
+    </form>
+  </section>
+</main>
+<footer><a href="/">صفحة البحث</a> · <a href="/.auth/logout?post_logout_redirect_uri=/">تسجيل الخروج</a></footer>
+<script src="/common.js"></script>
+<script src="/pharmacist/pharmacist.js"></script>
+</body>
+</html>

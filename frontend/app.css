@@ -1,0 +1,35 @@
+/* GazaMed — small, system fonts only (no web-font downloads) */
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1d2520;--muted:#5d6a62;--line:#dfe4e0;--brand:#0b6e4f;
+--ok:#1a7f37;--ok-bg:#e6f4ea;--lim:#8a5a00;--lim-bg:#fff4d6;--out:#b42318;--out-bg:#fde8e6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:12px 16px}
+header h1{margin:0;font-size:20px}
+header p{margin:2px 0 0;font-size:13px;opacity:.9}
+header a{color:#fff}
+main{max-width:720px;margin:0 auto;padding:12px}
+.search{display:grid;gap:8px;background:var(--card);padding:12px;border:1px solid var(--line);border-radius:10px}
+input,select,button{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+button{cursor:pointer;background:var(--brand);color:#fff;border:0;font-weight:600}
+button.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+button.danger{background:#fff;color:var(--out);border:1px solid var(--out)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips label{flex:1;text-align:center;border:1px solid var(--line);border-radius:20px;padding:6px 4px;font-size:14px;cursor:pointer;background:#fff}
+.chips input{display:none}.chips input:checked+span{font-weight:700;color:var(--brand)}
+.notice{margin:10px 0;padding:8px 12px;border-radius:8px;font-size:14px;background:#eef3ff;border:1px solid #cdd9f7}
+.notice.warn{background:var(--lim-bg);border-color:#f0d58a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+.card h3{margin:0;font-size:17px}
+.card .en{color:var(--muted);font-size:14px}
+.meta{font-size:14px;color:var(--muted);margin-top:4px}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700}
+.available{background:var(--ok-bg);color:var(--ok)}.limited{background:var(--lim-bg);color:var(--lim)}.out{background:var(--out-bg);color:var(--out)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+a.call{color:var(--brand);font-weight:600;text-decoration:none}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.actions button{padding:8px 4px;font-size:14px}
+.actions button.on{outline:3px solid var(--ink)}
+.muted{color:var(--muted);font-size:14px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:16px}
+[hidden]{display:none!important}

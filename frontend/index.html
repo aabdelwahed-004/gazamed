@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ابحث عن توفر أدوية الأمراض المزمنة في صيدليات غزة قبل أن تتحرك">
+<meta name="theme-color" content="#0b6e4f">
+<title>GazaMed — دواؤك وين متوفر؟</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:,">
+<link rel="manifest" href="/manifest.json">
+</head>
+<body>
+<header>
+  <h1>GazaMed 💊</h1>
+  <p>اعرف وين دواءك متوفر قبل ما تتحرك</p>
+</header>
+<main>
+  <form class="search" id="searchForm" role="search">
+    <input id="q" name="q" type="search" placeholder="اسم الدواء: ميتفورمين، أنسولين، Amlodipine…" autocomplete="off" maxlength="60">
+    <div class="row">
+      <select id="neighborhood" aria-label="المنطقة"><option value="">كل المناطق</option></select>
+      <button type="submit">بحث</button>
+    </div>
+    <div class="chips" role="radiogroup" aria-label="حالة التوفر">
+      <label><input type="radio" name="status" value="" checked><span>الكل</span></label>
+      <label><input type="radio" name="status" value="available"><span>متوفر</span></label>
+      <label><input type="radio" name="status" value="limited"><span>كمية محدودة</span></label>
+      <label><input type="radio" name="status" value="out"><span>غير متوفر</span></label>
+    </div>
+  </form>
+
+  <div id="notice" class="notice" hidden></div>
+  <div id="results" aria-live="polite"></div>
+</main>
+<footer>
+  بيانات تجريبية لأغراض مشروع جامعي — اتصل بالصيدلية للتأكد قبل الحضور.<br>
+  <a href="/pharmacist/">دخول الصيادلة</a>
+</footer>
+<script src="/common.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
