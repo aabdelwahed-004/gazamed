@@ -40,21 +40,18 @@ function wrap(name) {
   };
 }
 
-app.http('medicines-list', {
-  methods: ['GET'], authLevel: 'anonymous', route: 'medicines', handler: wrap('list')
-});
-app.http('medicines-create', {
-  methods: ['POST'], authLevel: 'anonymous', route: 'medicines', handler: wrap('create')
-});
-app.http('medicines-get', {
-  methods: ['GET'], authLevel: 'anonymous', route: 'medicines/{id}', handler: wrap('get')
-});
-app.http('medicines-update', {
-  methods: ['PUT'], authLevel: 'anonymous', route: 'medicines/{id}', handler: wrap('update')
-});
-app.http('medicines-delete', {
-  methods: ['DELETE'], authLevel: 'anonymous', route: 'medicines/{id}', handler: wrap('remove')
-});
-app.http('neighborhoods', {
-  methods: ['GET'], authLevel: 'anonymous', route: 'neighborhoods', handler: wrap('neighborhoods')
-});
+// host.json sets routePrefix to "" so the same app can also serve the website;
+// that is why every API route starts with "api/" here.
+const routes = [
+  ['medicines-list', 'GET', 'api/medicines', 'list'],
+  ['medicines-create', 'POST', 'api/medicines', 'create'],
+  ['medicines-get', 'GET', 'api/medicines/{id}', 'get'],
+  ['medicines-update', 'PUT', 'api/medicines/{id}', 'update'],
+  ['medicines-delete', 'DELETE', 'api/medicines/{id}', 'remove'],
+  ['neighborhoods', 'GET', 'api/neighborhoods', 'neighborhoods'],
+  ['me', 'GET', 'api/me', 'me']
+];
+
+for (const [name, method, route, handler] of routes) {
+  app.http(name, { methods: [method], authLevel: 'anonymous', route, handler: wrap(handler) });
+}

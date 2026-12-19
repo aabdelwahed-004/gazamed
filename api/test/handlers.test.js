@@ -95,3 +95,31 @@ test('neighborhoods endpoint returns a unique sorted list', async () => {
   assert.equal(new Set(res.jsonBody).size, res.jsonBody.length);
   assert.ok(res.jsonBody.includes('الرمال'));
 });
+
+// ---- Azure App Service authentication ("Easy Auth") format ----
+const easyAuth = (name) => ({
+  'x-ms-client-principal': Buffer.from(JSON.stringify({
+    auth_typ: 'github', name_typ: 'urn:github:name', claims: [{ typ: 'urn:github:name', val: name }]
+  })).toString('base64'),
+  'x-ms-client-principal-name': name,
+  'x-ms-client-principal-id': '123'
+});
+
+test('Easy Auth: user in PHARMACIST_USERS can create; others get 403', async () => {
+  process.env.PHARMACIST_USERS = 'Pharma-One, other';
+  try {
+    const h = fresh();
+    assert.equal((await h.create({ headers: easyAuth('pharma-one'), body: newItem })).status, 201);
+    assert.equal((await h.create({ headers: easyAuth('stranger'), body: newItem })).status, 403);
+  } finally {
+    delete process.env.PHARMACIST_USERS;
+  }
+});
+
+test('GET /api/me returns 401 when signed out and roles when signed in', async () => {
+  const h = fresh();
+  assert.equal((await h.me({ headers: {} })).status, 401);
+  const res = await h.me({ headers: PHARMACIST });
+  assert.equal(res.status, 200);
+  assert.ok(res.jsonBody.userRoles.includes('pharmacist'));
+});

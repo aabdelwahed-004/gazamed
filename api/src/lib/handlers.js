@@ -17,7 +17,8 @@ function toPublic(item) {
   return out;
 }
 
-const json = (status, body, headers = {}) => ({ status, jsonBody: body, headers });
+const json = (status, body, headers = {}) =>
+  ({ status, jsonBody: body, headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Content-Type-Options': 'nosniff', ...headers } });
 const error = (status, message, details) => json(status, details ? { error: message, details } : { error: message });
 
 /**
@@ -102,6 +103,14 @@ function createHandlers(repo, { now = () => new Date().toISOString() } = {}) {
       if (!existing) return error(404, 'Not found');
       await repo.delete(existing.id, existing.pharmacyId);
       return { status: 204 };
+    },
+
+    // GET /api/me — who is signed in (used by the pharmacist page)
+    async me(req) {
+      const principal = getClientPrincipal(req.headers);
+      if (!principal) return error(401, 'Not signed in');
+      return json(200, { userDetails: principal.userDetails, userRoles: principal.userRoles },
+        { 'Cache-Control': 'no-store' });
     },
 
     // GET /api/neighborhoods — list for the filter drop-down

@@ -2,14 +2,13 @@
 /**
  * Zero-dependency local demo server (no Azure account, no npm install).
  * Serves the frontend and the same API handlers on an in-memory copy of
- * the sample data, and fakes the Static Web Apps sign-in.
+ * the sample data, and fakes the Azure sign-in.
  *
  *   node dev-server.js                 → http://localhost:4280
  *   Patient page:     /
  *   Pharmacist page:  /pharmacist/     (signed in automatically as a pharmacist)
  *   DEV_ROLE=none node dev-server.js  → signed in but WITHOUT the pharmacist role
  *
- * For a run that matches Azure exactly, use the SWA CLI instead (see README).
  */
 const http = require('http');
 const fs = require('fs');
@@ -37,9 +36,6 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const p = url.pathname;
 
-  if (p === '/.auth/me') {
-    return send(res, 200, JSON.stringify({ clientPrincipal: principal }), { 'Content-Type': 'application/json' });
-  }
   if (p.startsWith('/.auth/')) return send(res, 302, '', { Location: '/' });
 
   if (p.startsWith('/api/')) {
@@ -52,6 +48,7 @@ const server = http.createServer(async (req, res) => {
     const m = p.match(/^\/api\/medicines(?:\/([^/]+))?$/);
     let name;
     if (p === '/api/neighborhoods' && req.method === 'GET') name = 'neighborhoods';
+    else if (p === '/api/me' && req.method === 'GET') name = 'me';
     else if (m && !m[1]) name = { GET: 'list', POST: 'create' }[req.method];
     else if (m && m[1]) name = { GET: 'get', PUT: 'update', DELETE: 'remove' }[req.method];
     if (!name) return send(res, 404, JSON.stringify({ error: 'Not found' }), { 'Content-Type': 'application/json' });

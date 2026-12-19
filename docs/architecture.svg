@@ -9,7 +9,7 @@
   </defs>
   <rect width="1200" height="760" fill="#ffffff"/>
   <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#1d2520">GazaMed — Cloud Architecture (Microsoft Azure)</text>
-  <text x="600" y="62" text-anchor="middle" font-size="14" fill="#5d6a62">Serverless, free-tier, all traffic over HTTPS</text>
+  <text x="600" y="62" text-anchor="middle" font-size="14" fill="#5d6a62">Serverless, free tier, region Germany West Central, all traffic over HTTPS</text>
 
   <!-- Users -->
   <g>
@@ -34,27 +34,27 @@
   <rect x="320" y="140" width="300" height="300" rx="12" fill="#ffffff" stroke="#0b6e4f" stroke-width="2"/>
   <rect x="320" y="140" width="300" height="38" rx="12" fill="#0b6e4f"/>
   <rect x="320" y="160" width="300" height="18" fill="#0b6e4f"/>
-  <text x="470" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Azure Static Web Apps (Free)</text>
-  <text x="340" y="206" font-size="14" font-weight="700" fill="#1d2520">Global edge + HTTPS (free TLS)</text>
-  <text x="340" y="226" font-size="13" fill="#3b4a42">Static frontend: HTML/CSS/JS ≈ 20 KB</text>
+  <text x="470" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Function App — website + sign-in</text>
+  <text x="340" y="206" font-size="14" font-weight="700" fill="#1d2520">HTTPS only (free TLS certificate)</text>
+  <text x="340" y="226" font-size="13" fill="#3b4a42">Website files ≈ 20 KB (function "site")</text>
   <text x="340" y="244" font-size="13" fill="#3b4a42">Service worker: opens offline</text>
   <line x1="340" y1="260" x2="600" y2="260" stroke="#dfe4e0"/>
-  <text x="340" y="284" font-size="14" font-weight="700" fill="#1d2520">Built-in authentication</text>
+  <text x="340" y="284" font-size="14" font-weight="700" fill="#1d2520">App Service Authentication</text>
   <text x="340" y="304" font-size="13" fill="#3b4a42">Sign-in with GitHub (OAuth)</text>
-  <text x="340" y="322" font-size="13" fill="#3b4a42">Role "pharmacist" by invitation</text>
+  <text x="340" y="322" font-size="13" fill="#3b4a42">Pharmacists = PHARMACIST_USERS list</text>
   <line x1="340" y1="338" x2="600" y2="338" stroke="#dfe4e0"/>
-  <text x="340" y="362" font-size="14" font-weight="700" fill="#1d2520">Route rules (staticwebapp.config.json)</text>
-  <text x="340" y="382" font-size="13" fill="#3b4a42">POST / PUT / DELETE /api/medicines*</text>
-  <text x="340" y="400" font-size="13" fill="#3b4a42">→ allowed only for role pharmacist</text>
-  <text x="340" y="420" font-size="13" fill="#3b4a42">Security headers (CSP, nosniff)</text>
+  <text x="340" y="362" font-size="14" font-weight="700" fill="#1d2520">Security</text>
+  <text x="340" y="382" font-size="13" fill="#3b4a42">Headers: CSP, HSTS, X-Frame-Options</text>
+  <text x="340" y="400" font-size="13" fill="#3b4a42">Writes need role "pharmacist"</text>
+  <text x="340" y="420" font-size="13" fill="#3b4a42">Same origin → no CORS needed</text>
 
   <!-- Functions -->
   <rect x="680" y="140" width="210" height="300" rx="12" fill="#ffffff" stroke="#c27c0e" stroke-width="2"/>
   <rect x="680" y="140" width="210" height="38" rx="12" fill="#c27c0e"/>
   <rect x="680" y="160" width="210" height="18" fill="#c27c0e"/>
-  <text x="785" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Azure Functions</text>
-  <text x="700" y="204" font-size="13" fill="#3b4a42">Managed, serverless</text>
-  <text x="700" y="222" font-size="13" fill="#3b4a42">Node.js 20 · auto-scaling</text>
+  <text x="785" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Functions — REST API</text>
+  <text x="700" y="204" font-size="13" fill="#3b4a42">Same app, Consumption plan</text>
+  <text x="700" y="222" font-size="13" fill="#3b4a42">Node.js 22 · auto-scaling</text>
   <line x1="700" y1="236" x2="870" y2="236" stroke="#dfe4e0"/>
   <text x="700" y="258" font-size="13" font-weight="700" fill="#1d2520">REST API</text>
   <text x="700" y="280" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">GET    /api/medicines</text>
@@ -63,8 +63,8 @@
   <text x="700" y="340" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">PUT    /api/medicines/{id}</text>
   <text x="700" y="360" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">DELETE /api/medicines/{id}</text>
   <text x="700" y="380" font-size="12.5" fill="#3b4a42" font-family="Consolas, monospace">GET    /api/neighborhoods</text>
-  <text x="700" y="410" font-size="12" fill="#5d6a62">Re-checks role + validates</text>
-  <text x="700" y="426" font-size="12" fill="#5d6a62">input (defense in depth)</text>
+  <text x="700" y="410" font-size="12" fill="#5d6a62">Checks role + validates</text>
+  <text x="700" y="426" font-size="12" fill="#5d6a62">every write request</text>
 
   <!-- Cosmos -->
   <rect x="940" y="140" width="210" height="300" rx="12" fill="#ffffff" stroke="#6b3fa0" stroke-width="2"/>
@@ -100,21 +100,21 @@
   <!-- Monitoring row inside Azure -->
   <rect x="370" y="470" width="350" height="70" rx="12" fill="#fff8e6" stroke="#c9a227" stroke-width="1.5"/>
   <text x="545" y="498" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2520">Azure Cost Management + Monitor</text>
-  <text x="545" y="520" text-anchor="middle" font-size="13" fill="#3b4a42">Budget alert (email) · usage metrics</text>
+  <text x="545" y="520" text-anchor="middle" font-size="13" fill="#3b4a42">Budget alert · App Insights metrics</text>
 
   <rect x="750" y="470" width="400" height="70" rx="12" fill="#f3f4f6" stroke="#9aa3ad" stroke-width="1.5"/>
-  <text x="950" y="498" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2520">App settings (secrets)</text>
-  <text x="950" y="520" text-anchor="middle" font-size="13" fill="#3b4a42">COSMOS_CONNECTION_STRING kept out of code</text>
+  <text x="950" y="498" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2520">Storage account + App settings</text>
+  <text x="950" y="520" text-anchor="middle" font-size="13" fill="#3b4a42">Secrets kept out of the code</text>
   <line x1="890" y1="470" x2="840" y2="444" stroke="#7a869a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ag)"/>
 
   <!-- GitHub -->
   <rect x="320" y="610" width="400" height="110" rx="12" fill="#f6f8fa" stroke="#24292f" stroke-width="1.5"/>
   <text x="520" y="640" text-anchor="middle" font-size="16" font-weight="700" fill="#1d2520">GitHub</text>
   <text x="520" y="664" text-anchor="middle" font-size="13" fill="#3b4a42">Source code + README</text>
-  <text x="520" y="684" text-anchor="middle" font-size="13" fill="#3b4a42">GitHub Actions: run tests → deploy on push</text>
-  <text x="520" y="704" text-anchor="middle" font-size="13" fill="#3b4a42">GitHub accounts = pharmacist sign-in</text>
+  <text x="520" y="684" text-anchor="middle" font-size="13" fill="#3b4a42">GitHub Actions: tests · deploy.sh: zip deploy</text>
+  <text x="520" y="704" text-anchor="middle" font-size="13" fill="#3b4a42">GitHub OAuth = pharmacist sign-in</text>
   <line x1="342" y1="610" x2="342" y2="444" stroke="#7a869a" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ag)"/>
-  <text x="350" y="590" font-size="12" fill="#5d6a62">CI/CD deploy</text>
+  <text x="350" y="590" font-size="12" fill="#5d6a62">deploy from Cloud Shell</text>
 
   <!-- Legend -->
   <g font-size="12" fill="#3b4a42">
@@ -123,6 +123,6 @@
     <line x1="770" y1="670" x2="810" y2="670" stroke="#7a869a" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ag)"/>
     <text x="820" y="674">Deployment / configuration</text>
     <text x="770" y="704">Consumer: patients &amp; pharmacists · Owner: project team</text>
-    <text x="770" y="722">Provider: Microsoft Azure · Model: PaaS + Serverless, public cloud</text>
+    <text x="770" y="722">Provider: Microsoft Azure · Model: Serverless + PaaS, public cloud</text>
   </g>
 </svg>

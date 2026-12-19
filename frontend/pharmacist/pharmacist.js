@@ -22,10 +22,14 @@ function errorText(err) {
   return 'حدث خطأ: ' + err.message;
 }
 
+/** Returns { userDetails, userRoles } or null when not signed in. */
 async function whoAmI() {
-  const res = await fetch('/.auth/me');
-  const { clientPrincipal } = await res.json();
-  return clientPrincipal;
+  try {
+    return await api('/api/me');
+  } catch (err) {
+    if (err.status === 401) return null;
+    throw err;
+  }
 }
 
 function currentPharmacy() {
