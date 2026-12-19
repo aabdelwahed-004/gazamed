@@ -97,20 +97,24 @@ test('neighborhoods endpoint returns a unique sorted list', async () => {
 });
 
 // ---- Azure App Service authentication ("Easy Auth") format ----
-const easyAuth = (name) => ({
+const easyAuth = (login, id = '123', displayName = 'Some Name') => ({
   'x-ms-client-principal': Buffer.from(JSON.stringify({
-    auth_typ: 'github', name_typ: 'urn:github:name', claims: [{ typ: 'urn:github:name', val: name }]
+    auth_typ: 'github', name_typ: 'urn:github:name',
+    claims: [{ typ: 'urn:github:name', val: displayName }, { typ: 'urn:github:login', val: login }]
   })).toString('base64'),
-  'x-ms-client-principal-name': name,
-  'x-ms-client-principal-id': '123'
+  'x-ms-client-principal-name': displayName,
+  'x-ms-client-principal-id': id
 });
 
 test('Easy Auth: user in PHARMACIST_USERS can create; others get 403', async () => {
-  process.env.PHARMACIST_USERS = 'Pharma-One, other';
+  process.env.PHARMACIST_USERS = 'Pharma-One, 999';
   try {
     const h = fresh();
     assert.equal((await h.create({ headers: easyAuth('pharma-one'), body: newItem })).status, 201);
+    assert.equal((await h.create({ headers: easyAuth('someone', '999'), body: newItem })).status, 201); // by id
     assert.equal((await h.create({ headers: easyAuth('stranger'), body: newItem })).status, 403);
+    // A display name copied from a pharmacist must NOT give access
+    assert.equal((await h.create({ headers: easyAuth('stranger', '5', 'Pharma-One'), body: newItem })).status, 403);
   } finally {
     delete process.env.PHARMACIST_USERS;
   }

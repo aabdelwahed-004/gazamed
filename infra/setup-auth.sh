@@ -21,7 +21,13 @@ echo
 
 read -rp "GitHub OAuth App Client ID: " CLIENT_ID
 read -rsp "GitHub OAuth App Client secret (hidden): " CLIENT_SECRET; echo
-read -rp "Pharmacist GitHub usernames (comma-separated): " USERS
+read -rp "Pharmacist GitHub usernames or account ids (comma-separated): " USERS
+
+# GitHub sign-in commands come from the "authV2" Azure CLI extension.
+az extension add --name authV2 --upgrade --yes -o none 2>/dev/null || az extension add --name authV2 --yes -o none
+
+# New apps start on the old auth settings format (v1); move them to v2 once.
+az webapp auth config-version upgrade -n "$FUNC" -g "$RG" -o none 2>/dev/null || true
 
 # Anyone can view the site; sign-in is only needed for the pharmacist page.
 az webapp auth update -n "$FUNC" -g "$RG" --enabled true \

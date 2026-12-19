@@ -109,7 +109,10 @@ function createHandlers(repo, { now = () => new Date().toISOString() } = {}) {
     async me(req) {
       const principal = getClientPrincipal(req.headers);
       if (!principal) return error(401, 'Not signed in');
-      return json(200, { userDetails: principal.userDetails, userRoles: principal.userRoles },
+      return json(200, {
+        userDetails: principal.userDetails, login: principal.login || '',
+        userId: principal.userId || '', userRoles: principal.userRoles
+      },
         { 'Cache-Control': 'no-store' });
     },
 

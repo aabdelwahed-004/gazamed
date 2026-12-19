@@ -39,15 +39,20 @@ function getClientPrincipal(headers) {
   // App Service authentication format: { auth_typ, claims: [{typ, val}], name_typ }
   const claims = Array.isArray(p.claims) ? p.claims : [];
   const claim = (typ) => (claims.find((c) => c.typ === typ) || {}).val;
-  const userDetails = header(headers, 'x-ms-client-principal-name') || claim(p.name_typ) || '';
+  // GitHub login (e.g. "aabdelwahed-004") and numeric account id never change and
+  // cannot be chosen by someone else. The display name CAN be set to anything,
+  // so it is only shown, never used for permissions.
+  const login = claim('urn:github:login') || claim('login') || claim('preferred_username') || '';
   const userId = header(headers, 'x-ms-client-principal-id') ||
-    claim('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier') || '';
+    claim('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier') || claim('urn:github:id') || '';
+  const userDetails = header(headers, 'x-ms-client-principal-name') || claim(p.name_typ) || login;
 
+  const allow = pharmacistAllowList();
   const userRoles = ['anonymous', 'authenticated'];
-  if (userDetails && pharmacistAllowList().includes(userDetails.toLowerCase())) {
+  if ([login, userId].some((v) => v && allow.includes(String(v).toLowerCase()))) {
     userRoles.push(PHARMACIST_ROLE);
   }
-  return { identityProvider: p.auth_typ, userId, userDetails, userRoles };
+  return { identityProvider: p.auth_typ, userId, login, userDetails, userRoles };
 }
 
 function isPharmacist(principal) {

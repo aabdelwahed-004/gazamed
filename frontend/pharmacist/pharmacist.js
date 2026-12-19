@@ -124,7 +124,11 @@ pharmacySelect.addEventListener('change', () => {
     const me = await whoAmI();
     if (!me) { location.href = '/.auth/login/github?post_login_redirect_uri=/pharmacist/'; return; }
     $('who').textContent = 'مرحبًا ' + me.userDetails;
-    if (!me.userRoles.includes('pharmacist')) { $('noRole').hidden = false; return; }
+    if (!me.userRoles.includes('pharmacist')) {
+      $('accountId').textContent = me.login || me.userId || '';
+      $('noRole').hidden = false;
+      return;
+    }
     await loadAll();
     fillPharmacies();
     renderList();
