@@ -127,3 +127,46 @@ test('GET /api/me returns 401 when signed out and roles when signed in', async (
   assert.equal(res.status, 200);
   assert.ok(res.jsonBody.userRoles.includes('pharmacist'));
 });
+
+// ---- Google sign-in ----
+const googleAuth = (email, { sub = 'g-1', verified = 'true', name = 'Pharmacy Name' } = {}) => ({
+  'x-ms-client-principal': Buffer.from(JSON.stringify({
+    auth_typ: 'google', name_typ: 'name',
+    claims: [
+      { typ: 'name', val: name },
+      { typ: 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress', val: email },
+      { typ: 'email_verified', val: verified }
+    ]
+  })).toString('base64'),
+  'x-ms-client-principal-name': email,
+  'x-ms-client-principal-id': sub
+});
+
+test('Google: allow-listed email can create; other emails get 403', async () => {
+  process.env.PHARMACIST_USERS = 'Pharmacy.Bahr@gmail.com';
+  try {
+    const h = fresh();
+    assert.equal((await h.create({ headers: googleAuth('pharmacy.bahr@gmail.com'), body: newItem })).status, 201);
+    assert.equal((await h.create({ headers: googleAuth('someone@gmail.com'), body: newItem })).status, 403);
+    // A display name equal to the allowed email gives no access
+    assert.equal((await h.create({ headers: googleAuth('x@gmail.com', { name: 'pharmacy.bahr@gmail.com' }), body: newItem })).status, 403);
+  } finally {
+    delete process.env.PHARMACIST_USERS;
+  }
+});
+
+test('Google: unverified email is not trusted', async () => {
+  process.env.PHARMACIST_USERS = 'pharmacy.bahr@gmail.com';
+  try {
+    const res = await fresh().create({ headers: googleAuth('pharmacy.bahr@gmail.com', { verified: 'false' }), body: newItem });
+    assert.equal(res.status, 403);
+  } finally {
+    delete process.env.PHARMACIST_USERS;
+  }
+});
+
+test('Google: /api/me returns the email so it can be added to the list', async () => {
+  const res = await fresh().me({ headers: googleAuth('new.pharmacist@gmail.com') });
+  assert.equal(res.jsonBody.email, 'new.pharmacist@gmail.com');
+  assert.ok(!res.jsonBody.userRoles.includes('pharmacist'));
+});

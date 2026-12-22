@@ -17,7 +17,7 @@ they travel**, and lets pharmacists update stock with one click.
 | 2. REST API (CRUD) | 7 endpoints incl. `GET`, `POST`, `PUT`, `DELETE` on `/api/medicines` |
 | 3. Compute | **Azure Functions** on the Consumption plan (serverless, Node.js 22). The same Function App serves the website and the API |
 | 4. Data (≥ 50 records) | **Azure Cosmos DB for NoSQL** (free tier), **71** sample records |
-| 5. Security | HTTPS only; sign-in with GitHub through Azure **App Service Authentication**; only GitHub accounts listed in `PHARMACIST_USERS` can POST/PUT/DELETE (checked in the API) |
+| 5. Security | HTTPS only; **Sign in with Google** through Azure **App Service Authentication** (the app never stores passwords); only Google accounts whose email is in `PHARMACIST_USERS` can POST/PUT/DELETE (checked in the API) |
 | 6. Cloud feature | **Automatic backup**: Cosmos DB continuous backup (7-day point-in-time restore). Bonus: Functions scale out automatically |
 | 7. Monitoring & cost | Budget alert in Azure Cost Management + screenshots of Cost analysis / Application Insights |
 
@@ -64,7 +64,7 @@ api/                      Azure Function App (Node.js v4 programming model)
   test/                       Unit tests (node --test)
 seed/                     generate.js (sample data) · upload.js (load into Cosmos DB)
 infra/deploy.sh           Creates all Azure resources, loads the data, deploys the code
-infra/setup-auth.sh       Turns on GitHub sign-in and sets the pharmacist accounts
+infra/setup-auth.sh       Turns on Google sign-in and sets the pharmacist emails
 .github/workflows/        Runs the unit tests on every push
 dev-server.js             Zero-dependency local demo server
 docs/architecture.svg/png Architecture diagram
@@ -94,7 +94,7 @@ curl "https://<your-app>.azurewebsites.net/api/medicines?q=insulin&status=availa
   "pharmacyName": "صيدلية السلام (تجريبية)", "neighborhood": "النصيرات",
   "phone": "059-000-0006", "status": "available", "updatedAt": "2026-12-16T07:00:00.000Z" } ] }
 ```
-Writes without sign-in return `401`; signed-in users not in `PHARMACIST_USERS` get `403`;
+Writes without sign-in return `401`; signed-in users whose email is not in `PHARMACIST_USERS` get `403`;
 invalid data returns `400` with a list of problems.
 
 ## Run it locally
@@ -102,7 +102,7 @@ invalid data returns `400` with a list of problems.
 ### Option A — quickest (Node.js 20+ only, nothing to install)
 ```bash
 node dev-server.js          # http://localhost:4280
-cd api && npm test          # 13 unit tests
+cd api && npm test          # 16 unit tests
 ```
 The dev server uses the same API code with an in-memory copy of the sample data and
 signs you in as a pharmacist automatically (`DEV_ROLE=none node dev-server.js` to test
@@ -132,12 +132,19 @@ needs to be installed on your computer.
    Use `LOCATION=<allowed-region> ./infra/deploy.sh` if Germany West Central is not allowed for you.
    Note: only **one** free-tier Cosmos DB account is allowed per subscription.
 
-2. **Pharmacist sign-in** — on GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*:
-   - Homepage URL: `https://<your-app>.azurewebsites.net`
-   - Authorization callback URL: `https://<your-app>.azurewebsites.net/.auth/login/github/callback`
+2. **Pharmacist sign-in (Google)** — pharmacists sign in with their normal Google (Gmail)
+   account, so nobody needs a new password. In the
+   [Google Cloud Console](https://console.cloud.google.com/):
+   - Create a project (e.g. `GazaMed`).
+   - *Google Auth Platform → Branding*: app name `GazaMed`, your support email.
+   - *Audience*: **External**, then **Publish app** (only basic sign-in scopes are used, so no review is needed).
+   - *Clients → Create client*: type **Web application**, authorized redirect URI
+     `https://<your-app>.azurewebsites.net/.auth/login/google/callback`.
 
-   Then in Cloud Shell run `./infra/setup-auth.sh` and enter the Client ID, a new client
-   secret, and the GitHub usernames that should be pharmacists.
+   Then in Cloud Shell run `./infra/setup-auth.sh` and enter the Client ID, the client
+   secret, and the pharmacists' emails. A pharmacist who signs in but is not on the list
+   sees their email on the page, so the admin can add it:
+   `az functionapp config appsettings set -n <app> -g rg-gazamed --settings PHARMACIST_USERS=a@gmail.com,b@gmail.com`
 
 3. **Budget alert** — Portal → *Cost Management + Billing* → *Budgets* → *Add*:
    monthly budget (e.g. $5), alerts at 50 %, 80 % and 100 % to your email.
@@ -151,8 +158,9 @@ needs to be installed on your computer.
 
 ## Security and privacy summary
 - HTTPS only; Cosmos DB requires TLS 1.2 and encrypts data at rest.
-- Authentication by the platform (Azure App Service Authentication + GitHub OAuth) — the app never handles passwords. Azure strips any identity header sent by the browser, so users cannot fake one.
-- Authorization: every write handler checks that the user is in the `PHARMACIST_USERS` list.
+- Authentication by the platform (Azure App Service Authentication + Google sign-in) — the app never stores or sees passwords, and Google provides account recovery and 2-step verification. Azure strips any identity header sent by the browser, so users cannot fake one.
+- Authorization: every write handler checks that the user's **verified** Google email is in the `PHARMACIST_USERS` list. The display name is never used for permissions, because anyone can change it.
+- Why Google and not GitHub: we first used GitHub sign-in, but most pharmacists have no GitHub account, while almost all have a Gmail account on their Android phone.
 - Input validation (allowed fields, lengths, status values) on every write.
 - Secrets live in app settings, never in the code (`local.settings.json` is git-ignored).
 - Security headers: strict Content-Security-Policy, HSTS, `X-Frame-Options: DENY`, `nosniff`.

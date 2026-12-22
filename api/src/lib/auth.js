@@ -9,7 +9,8 @@ function header(headers, name) {
   return key ? headers[key] : undefined;
 }
 
-/** GitHub usernames allowed to edit, from the PHARMACIST_USERS app setting. */
+/** Accounts allowed to edit (Google emails, GitHub usernames or account ids),
+ *  from the PHARMACIST_USERS app setting, comma-separated. */
 function pharmacistAllowList() {
   return String(process.env.PHARMACIST_USERS || '')
     .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -37,22 +38,42 @@ function getClientPrincipal(headers) {
   if (Array.isArray(p.userRoles)) return p; // Static Web Apps / dev format
 
   // App Service authentication format: { auth_typ, claims: [{typ, val}], name_typ }
+  const provider = String(p.auth_typ || '').toLowerCase();
   const claims = Array.isArray(p.claims) ? p.claims : [];
-  const claim = (typ) => (claims.find((c) => c.typ === typ) || {}).val;
-  // GitHub login (e.g. "aabdelwahed-004") and numeric account id never change and
-  // cannot be chosen by someone else. The display name CAN be set to anything,
-  // so it is only shown, never used for permissions.
-  const login = claim('urn:github:login') || claim('login') || claim('preferred_username') || '';
+  const claim = (...types) => {
+    for (const t of types) {
+      const c = claims.find((x) => x.typ === t);
+      if (c && c.val) return String(c.val);
+    }
+    return '';
+  };
+  const headerName = header(headers, 'x-ms-client-principal-name') || '';
   const userId = header(headers, 'x-ms-client-principal-id') ||
-    claim('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier') || claim('urn:github:id') || '';
-  const userDetails = header(headers, 'x-ms-client-principal-name') || claim(p.name_typ) || login;
+    claim('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier', 'sub', 'urn:github:id');
 
+  // Identifiers used for permissions. They are set by Google / GitHub and the
+  // user cannot choose someone else's. The display name CAN be anything, so it
+  // is only shown, never used for permissions.
+  const ids = [userId];
+  let email = '';
+  let login = '';
+  if (provider === 'google') {
+    const verified = claim('email_verified').toLowerCase() !== 'false';
+    email = claim('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress', 'email') ||
+      (headerName.includes('@') ? headerName : '');
+    if (email && verified) ids.push(email);
+  } else if (provider === 'github') {
+    login = claim('urn:github:login', 'login', 'preferred_username');
+    ids.push(login);
+  }
+
+  const userDetails = claim('name', p.name_typ) || headerName || email || login;
   const allow = pharmacistAllowList();
   const userRoles = ['anonymous', 'authenticated'];
-  if ([login, userId].some((v) => v && allow.includes(String(v).toLowerCase()))) {
+  if (ids.some((v) => v && allow.includes(String(v).toLowerCase()))) {
     userRoles.push(PHARMACIST_ROLE);
   }
-  return { identityProvider: p.auth_typ, userId, login, userDetails, userRoles };
+  return { identityProvider: provider, userId, email, login, userDetails, userRoles };
 }
 
 function isPharmacist(principal) {

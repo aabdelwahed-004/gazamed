@@ -122,10 +122,10 @@ pharmacySelect.addEventListener('change', () => {
 (async function init() {
   try {
     const me = await whoAmI();
-    if (!me) { location.href = '/.auth/login/github?post_login_redirect_uri=/pharmacist/'; return; }
+    if (!me) { location.href = '/.auth/login/google?post_login_redirect_uri=/pharmacist/'; return; }
     $('who').textContent = 'مرحبًا ' + me.userDetails;
     if (!me.userRoles.includes('pharmacist')) {
-      $('accountId').textContent = me.login || me.userId || '';
+      $('accountId').textContent = me.email || me.login || me.userId || '';
       $('noRole').hidden = false;
       return;
     }

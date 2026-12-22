@@ -40,8 +40,8 @@
   <text x="340" y="244" font-size="13" fill="#3b4a42">Service worker: opens offline</text>
   <line x1="340" y1="260" x2="600" y2="260" stroke="#dfe4e0"/>
   <text x="340" y="284" font-size="14" font-weight="700" fill="#1d2520">App Service Authentication</text>
-  <text x="340" y="304" font-size="13" fill="#3b4a42">Sign-in with GitHub (OAuth)</text>
-  <text x="340" y="322" font-size="13" fill="#3b4a42">Pharmacists = PHARMACIST_USERS list</text>
+  <text x="340" y="304" font-size="13" fill="#3b4a42">Sign in with Google (OAuth)</text>
+  <text x="340" y="322" font-size="13" fill="#3b4a42">Pharmacists = allowed email list</text>
   <line x1="340" y1="338" x2="600" y2="338" stroke="#dfe4e0"/>
   <text x="340" y="362" font-size="14" font-weight="700" fill="#1d2520">Security</text>
   <text x="340" y="382" font-size="13" fill="#3b4a42">Headers: CSP, HSTS, X-Frame-Options</text>
@@ -112,7 +112,7 @@
   <text x="520" y="640" text-anchor="middle" font-size="16" font-weight="700" fill="#1d2520">GitHub</text>
   <text x="520" y="664" text-anchor="middle" font-size="13" fill="#3b4a42">Source code + README</text>
   <text x="520" y="684" text-anchor="middle" font-size="13" fill="#3b4a42">GitHub Actions: tests · deploy.sh: zip deploy</text>
-  <text x="520" y="704" text-anchor="middle" font-size="13" fill="#3b4a42">GitHub OAuth = pharmacist sign-in</text>
+  <text x="520" y="704" text-anchor="middle" font-size="13" fill="#3b4a42">Version history of the project</text>
   <line x1="342" y1="610" x2="342" y2="444" stroke="#7a869a" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ag)"/>
   <text x="350" y="590" font-size="12" fill="#5d6a62">deploy from Cloud Shell</text>
 
